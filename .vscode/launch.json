@@ -1,0 +1,71 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Web UI",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "CLI — DDColor",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "local_colorize.cli",
+      "args": ["inputs/grey.png", "--pipeline", "ddcolor"],
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "CLI — SDXL (balanced)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "local_colorize.cli",
+      "args": [
+        "inputs/grey.png",
+        "--pipeline", "sdxl",
+        "--denoise", "0.62",
+        "--controlnet-scale", "0.75"
+      ],
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "Batch — DDColor",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/batch_colorize.py",
+      "args": ["--pipeline", "ddcolor"],
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "Batch — SDXL (all variants)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/batch_colorize.py",
+      "args": ["--pipeline", "sdxl"],
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "Batch — Both pipelines",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/batch_colorize.py",
+      "args": ["--pipeline", "both"],
+      "console": "integratedTerminal",
+      "env": { "CUDA_VISIBLE_DEVICES": "0" }
+    },
+    {
+      "name": "Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-v"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

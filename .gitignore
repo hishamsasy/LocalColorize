@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+!outputs/README.txt
+models/
+.gradio/
+inputs/*.png
+inputs/*.jpg
+inputs/*.jpeg
+inputs/*.webp
